@@ -33,6 +33,7 @@ public class Payment {
     @Column(nullable = false)
     private PaymentStatus status; //결제 상태
 
+    @Column(nullable = false)
     private LocalDateTime requestedAt;
     private LocalDateTime paidAt;
     private LocalDateTime canceledAt;

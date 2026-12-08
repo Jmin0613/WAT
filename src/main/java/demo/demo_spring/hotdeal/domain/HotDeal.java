@@ -29,7 +29,9 @@ public class HotDeal {
     private int hotDealPrice;
     private int hotDealStock;
 
+    @Column(nullable = false)
     private LocalDateTime startTime;
+    @Column(nullable = false)
     private LocalDateTime endTime;
 
     @CreatedDate
@@ -37,6 +39,7 @@ public class HotDeal {
     @LastModifiedDate
     private LocalDateTime updatedAt;
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private HotDealStatus status;
 

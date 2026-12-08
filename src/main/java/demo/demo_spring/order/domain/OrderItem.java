@@ -32,6 +32,7 @@ public class OrderItem {
     @JoinColumn(name="order_id", nullable = false)
     private Orders order; // 어떤 주문에 속하는지 Order객체 참조용 FK
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private OrderItemType orderItemType; //PRODUCT, HOTDEAL. 결제 취소시, 재고복구를 위해 필요.
 
@@ -44,7 +45,9 @@ public class OrderItem {
     private HotDeal hotDeal; //주문 타입이 HotDeal일떄만 값 존재. -> null 체크 x.
 
     // 스냅샷
+    @Column(nullable = false)
     private String productNameSnapshot;
+    @Column(nullable = false)
     private String imageUrlSnapshot;
 
     private int quantity;

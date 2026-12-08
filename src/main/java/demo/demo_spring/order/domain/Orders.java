@@ -42,14 +42,17 @@ public class Orders {
 
     private LocalDateTime paymentExpiresAt; //결제 만료 시간. (결제준비api 호출시점 + 10min)
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private DeliveryStatus deliveryStatus;
 
     @Embedded //@Embeddable로 정의된 객체 사용 선언
     private DeliveryInfo deliveryInfo;
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private PaymentMethod paymentMethod;
 

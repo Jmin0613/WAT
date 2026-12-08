@@ -17,23 +17,28 @@ public class Member {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY) //DB auto increment 방식으로 생성 명시
     private Long id;
+
+    @Column(nullable = false)
     private String loginId;
+    @Column(nullable = false)
     private String password;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String email;
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String nickName;
 
+    @Column(nullable = false)
     private String name;
 
     @CreatedDate
     private LocalDateTime createdAt;
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String phoneNumber;
 
     private Member(String loginId, String password,

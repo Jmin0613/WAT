@@ -18,15 +18,21 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id; //PK
+
+    @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false)
     private String description;
+    @Column(nullable = false)
     private String imageUrl; //대표 이미지
+    @Column(nullable = false)
     private String detailImageUrl; //상세 설명 이미지
 
     private int price;
     private int stock;
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private ProductCategory category;
 
@@ -35,6 +41,7 @@ public class Product {
     @LastModifiedDate
     private LocalDateTime updatedAt;
 
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private ProductStatus status;
 
